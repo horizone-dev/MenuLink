@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.staging-artifacts/
+screenshots/
+qa/*.json
+PREPRODUCTION_REPORT.md

@@ -1,0 +1,191 @@
+.restaurant,
+.ticket,
+.demo-page {
+  font:
+    15px/1.45 Arial,
+    sans-serif;
+  color: #21342c;
+}
+.restaurant {
+  overflow: hidden;
+  background: #fffdf8;
+}
+.restaurant header {
+  background: var(--brand);
+  color: white;
+  padding: 24px;
+  display: grid;
+  gap: 4px;
+  background-image: linear-gradient(110deg, transparent, #0002);
+}
+.restaurant header strong {
+  font:
+    normal 38px Georgia,
+    serif;
+}
+.restaurant header span,
+.status {
+  font-size: 12px;
+}
+.restaurant small,
+.ticket small {
+  font-size: 11px;
+}
+.restaurant header small,
+.ticket > small {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.menu-body {
+  padding: 16px;
+}
+.menu-body h3,
+.ticket h3 {
+  margin: 0 0 8px;
+  font:
+    normal 25px Georgia,
+    serif;
+}
+.chips {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.restaurant button,
+.demo-page button,
+.demo-page select {
+  border: 1px solid #c8d2ca;
+  background: white;
+  color: #203d2d;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.chips button {
+  font-size: 12px;
+}
+.chips button[aria-pressed="true"],
+.demo-page .submit {
+  background: var(--brand, #254c39);
+  color: white;
+}
+.dish {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #dce0d7;
+}
+.dish img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.dish div {
+  flex: 1;
+}
+.dish strong,
+.dish small {
+  display: block;
+}
+.dish button {
+  font-size: 18px;
+  padding: 0;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+}
+.basket,
+.ticket footer,
+.ticket p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.basket {
+  padding: 10px;
+  background: var(--brand);
+  color: white;
+  border-radius: 8px;
+  margin: 12px 0 4px;
+}
+.cart-line {
+  margin-top: 6px;
+}
+.ticket {
+  background: #fff;
+  border: 1px solid #dce3d9;
+  border-radius: 14px;
+  padding: 18px;
+}
+.ticket .status {
+  background: #dcf2cd;
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+.ticket footer {
+  border-top: 1px solid #ccc;
+  padding-top: 9px;
+}
+.demo-page {
+  background: #eef1ea;
+  margin: 0;
+}
+.demo-page * {
+  box-sizing: border-box;
+}
+.demo-page nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 16px;
+  background: #19372c;
+  color: white;
+}
+.demo-page a {
+  color: inherit;
+}
+.demo-page main {
+  max-width: 580px;
+  margin: 24px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 18px;
+}
+.demo-page label {
+  display: block;
+  margin: 12px 0;
+}
+.demo-page input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #a6b1a9;
+}
+.demo-page button:disabled {
+  opacity: 0.45;
+}
+.demo-page .restaurant {
+  border: 1px solid #dce3d9;
+  border-radius: 14px;
+}
+.demo-page .submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+}
+.demo-page main > section {
+  margin-bottom: 14px;
+}
+.demo-page .dish img {
+  width: 75px;
+  height: 68px;
+}
+.demo-page main > a,
+.demo-page .ticket + button {
+  display: inline-block;
+  margin: 12px 0;
+}

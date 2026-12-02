@@ -1,0 +1,44 @@
+[
+  {
+    "id": "digital-menu",
+    "title": "Sample menu",
+    "description": "Browse dishes, categories and sample prices in the guest demonstration.",
+    "icon": "menu",
+    "status": "built"
+  },
+  {
+    "id": "table-qr",
+    "title": "Table 08 QR",
+    "description": "Scan the demonstration QR to open the sample menu with Table 08 selected.",
+    "icon": "qr",
+    "status": "built"
+  },
+  {
+    "id": "menu-management",
+    "title": "Demo menu controls",
+    "description": "Change sample dish availability and see the guest menu update in this browser.",
+    "icon": "layers",
+    "status": "built"
+  },
+  {
+    "id": "online-entry",
+    "title": "Pickup & delivery demo",
+    "description": "Explore sample checkout from a separate remote-ordering link without a table assignment.",
+    "icon": "link",
+    "status": "built"
+  },
+  {
+    "id": "sample-counter",
+    "title": "Sample counter",
+    "description": "Receive sample orders in another tab, change their status and enable notification tones.",
+    "icon": "receipt",
+    "status": "built"
+  },
+  {
+    "id": "sample-branding",
+    "title": "Demo branding",
+    "description": "Preview restaurant colour choices across the sample menu and counter.",
+    "icon": "sliders",
+    "status": "built"
+  }
+]
