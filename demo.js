@@ -12,7 +12,12 @@ import { dishes, lines, menuScreen, ticket, themes } from "./product.js";
 const root = document.querySelector("#demo");
 const params = new URLSearchParams(location.search);
 const counter = params.has("counter");
-let mode = params.get("table") === "08" ? "Table 08" : params.get("mode") === "delivery" ? "Delivery" : "Pickup";
+let mode =
+  params.get("table") === "08"
+    ? "Table 08"
+    : params.get("mode") === "delivery"
+      ? "Delivery"
+      : "Pickup";
 const remote = mode !== "Table 08";
 const cart = {};
 let category = "All",
@@ -38,7 +43,11 @@ function render() {
     Object.entries(active.dataset).find(([key]) =>
       ["cat", "add", "remove", "available", "next"].includes(key),
     );
-  if(receipt && !getOrder(receipt)){receipt=null;document.querySelector("#demo-notice").textContent="The saved sample order is unavailable. You can start a new sample order.";}
+  if (receipt && !getOrder(receipt)) {
+    receipt = null;
+    document.querySelector("#demo-notice").textContent =
+      "The saved sample order is unavailable. You can start a new sample order.";
+  }
   const prefs = settings();
   for (const id of prefs.hidden) delete cart[id];
   if (counter) {
@@ -70,7 +79,10 @@ function render() {
       ?.focus({ preventScroll: true });
 }
 root.oninput = (e) => {
-  if (e.target.form){e.target.setCustomValidity("");delivery[e.target.name] = e.target.value;}
+  if (e.target.form) {
+    e.target.setCustomValidity("");
+    delivery[e.target.name] = e.target.value;
+  }
 };
 root.onchange = (e) => {
   const prefs = settings(),
@@ -94,7 +106,10 @@ root.onclick = async (e) => {
   if (remove) cart[remove] = Math.max(0, (cart[remove] || 0) - 1);
   if (next) {
     const o = getOrder(next);
-    if(!o){render();return;}
+    if (!o) {
+      render();
+      return;
+    }
     o.status = o.status === "New" ? "Preparing" : "Complete";
     write(key(next), o);
   }
@@ -108,7 +123,7 @@ root.onclick = async (e) => {
         await audio.close();
         audio = null;
       } else {
-        const Audio=window.AudioContext || window.webkitAudioContext;
+        const Audio = window.AudioContext || window.webkitAudioContext;
         audio = new Audio();
         await audio.resume();
         chime();
@@ -123,8 +138,14 @@ root.onclick = async (e) => {
 };
 root.onsubmit = (e) => {
   e.preventDefault();
-  for(const input of e.target.querySelectorAll("input[required]")){input.setCustomValidity(input.value.trim() ? "" : "Enter a sample "+input.name.toLowerCase()+".");}
-  if(!e.target.reportValidity())return;
+  for (const input of e.target.querySelectorAll("input[required]")) {
+    input.setCustomValidity(
+      input.value.trim()
+        ? ""
+        : "Enter a sample " + input.name.toLowerCase() + ".",
+    );
+  }
+  if (!e.target.reportValidity()) return;
   const items = lines(cart).filter((d) => !settings().hidden.includes(d.id));
   if (!items.length) {
     render();
@@ -138,19 +159,37 @@ root.onsubmit = (e) => {
     items,
     status: "New",
     delivery:
-      mode === "Delivery" ? Object.fromEntries([...new FormData(e.target)].map(([name,value])=>[name,value.trim()])) : {},
+      mode === "Delivery"
+        ? Object.fromEntries(
+            [...new FormData(e.target)].map(([name, value]) => [
+              name,
+              value.trim(),
+            ]),
+          )
+        : {},
   };
   const persisted = write(key(receipt), order);
   for (const id in cart) delete cart[id];
   render();
-  const heading=root.querySelector("h1");heading?.setAttribute("tabindex","-1");heading?.focus();
+  const heading = root.querySelector("h1");
+  heading?.setAttribute("tabindex", "-1");
+  heading?.focus();
   if (!persisted)
     document.querySelector("#demo-notice").textContent =
       "Browser storage is unavailable. This sample order is kept for this page session.";
 };
 window.addEventListener("storage", (e) => {
   if (!isDemoChange(e.key)) return;
-  if(counter && isOrder(e.key) && !e.oldValue && getOrder(e.key.slice(key("").length))){chime();document.querySelector("#demo-notice").textContent="New sample order received.";}
+  if (
+    counter &&
+    isOrder(e.key) &&
+    !e.oldValue &&
+    getOrder(e.key.slice(key("").length))
+  ) {
+    chime();
+    document.querySelector("#demo-notice").textContent =
+      "New sample order received.";
+  }
   render();
 });
 render();

@@ -56,7 +56,14 @@ export function menuScreen({
   ${items.map((d) => `<div class="cart-line"><button aria-label="Remove one ${d.name}" data-remove="${d.id}">−</button> ${d.qty} × ${d.name}</div>`).join("")}
   <div class="basket"><span>Cart · ${items.reduce((n, d) => n + d.qty, 0)}</span><b>${money(total(items))}</b></div><small>Sample order</small></div></section>`;
 }
-const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const escapeHTML = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
 export function ticket(order) {
   return `<article class="ticket"><small>Sample order</small><h3>${escapeHTML(order.mode)}</h3><span class="status">${escapeHTML(order.status)}</span>${order.items.map((d) => `<p>${d.qty} × ${escapeHTML(d.name)} <b>${money(d.qty * d.price)}</b></p>`).join("")}<footer>Total <b>${money(total(order.items))}</b></footer></article>`;
 }
