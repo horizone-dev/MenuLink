@@ -51,8 +51,7 @@ function validateOrder(value) {
         Number.isFinite(d.price) &&
         d.price >= 0 &&
         Number.isInteger(d.qty) &&
-        d.qty > 0 &&
-        d.qty <= 999,
+        d.qty > 0,
     )
   )
     return null;

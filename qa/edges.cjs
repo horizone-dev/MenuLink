@@ -12,6 +12,25 @@ const { chromium } = require("playwright-core"),
   await p.locator(".handset").focus();
   await p.keyboard.press("Enter");
   assert.equal(await p.locator("#world").getAttribute("data-step"), "2");
+  await p.locator('button[data-step="0"]').click();
+  await p.waitForTimeout(1500);
+  const before = await p
+    .locator(".scene-html > div > div")
+    .getAttribute("style");
+  await p.evaluate(() => {
+    window.dispatchEvent(
+      new PageTransitionEvent("pagehide", { persisted: true }),
+    );
+    window.dispatchEvent(
+      new PageTransitionEvent("pageshow", { persisted: true }),
+    );
+  });
+  await p.locator('button[data-step="4"]').click();
+  await p.waitForTimeout(1500);
+  assert.notEqual(
+    await p.locator(".scene-html > div > div").getAttribute("style"),
+    before,
+  );
   await p.evaluate(() => {
     document
       .querySelector("canvas")
@@ -43,6 +62,23 @@ const { chromium } = require("playwright-core"),
   await p.goto("http://127.0.0.1:8080/");
   await p.waitForTimeout(900);
   await p.screenshot({ path: "screenshots/full-desktop.png", fullPage: true });
+  assert.equal(
+    await p.evaluate(async () => {
+      const store = await import("./demo-store.js");
+      const order = {
+        id: "bulk",
+        time: Date.now(),
+        mode: "Pickup",
+        status: "New",
+        items: [{ id: "bowl", name: "Garden Bowl", price: 38, qty: 1000 }],
+      };
+      store.write(store.orderKey("bulk"), order);
+      const qty = store.getOrder("bulk")?.items[0].qty;
+      localStorage.removeItem(store.orderKey("bulk"));
+      return qty;
+    }),
+    1000,
+  );
   console.log(
     "PASS keyboard device interaction, WebGL context loss, malformed saved data, required delivery fields",
   );

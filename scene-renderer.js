@@ -278,23 +278,27 @@ export function createRestaurantScene(host, onSelect) {
     { once: true },
   );
   document.addEventListener("visibilitychange", request);
-  window.addEventListener(
-    "pagehide",
-    () => {
-      disposed = true;
+  window.addEventListener("pageshow", request);
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) {
+      // A cached history page retains its scene and resumes rendering on pageshow.
       cancelAnimationFrame(frame);
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", request);
-      scene.traverse((o) => o.geometry?.dispose());
-      const materials = new Set(
-        scene.children.map((o) => o.material).filter(Boolean),
-      );
-      materials.forEach((m) => m.dispose());
-      wood.dispose();
-      shadowTexture.dispose();
-      renderer.dispose();
-    },
-    { once: true },
-  );
+      frame = 0;
+      return;
+    }
+    disposed = true;
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    document.removeEventListener("visibilitychange", request);
+    window.removeEventListener("pageshow", request);
+    scene.traverse((object) => object.geometry?.dispose());
+    const materials = new Set(
+      scene.children.map((object) => object.material).filter(Boolean),
+    );
+    materials.forEach((material) => material.dispose());
+    wood.dispose();
+    shadowTexture.dispose();
+    renderer.dispose();
+  });
   return setStep;
 }
