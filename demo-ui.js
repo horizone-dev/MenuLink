@@ -17,7 +17,7 @@ import {
 
 export function navigation(counter, mode) {
   return (
-    '<a class="demo-logo" href="./" title="MenuLink homepage"><span class="demo-logo-mark" aria-hidden="true">m</span>menulink<span aria-hidden="true">.</span></a><nav class="app-nav" aria-label="Demo navigation"><a href="demo.html?table=08" ' +
+    '<a class="demo-logo" href="./" title="MenuLink homepage"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><rect x="2" y="2" width="32" height="32" rx="11" fill="#E6A06F"/><path d="M10 23V13.7c0-1.7 1.4-3 3-3h2.2a3 3 0 0 1 3 3v9.3m0-6.8a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3V23" stroke="#0B1111" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>menu<span class="wordmark-accent">link</span><span class="wordmark-period">.</span></span></a><nav class="app-nav" aria-label="Demo navigation"><a href="demo.html?table=08" ' +
     (!counter && mode === "Table 08" ? 'aria-current="page"' : "") +
     ">" +
     icon("table") +
@@ -486,5 +486,3 @@ export function workspace(state, prefs, orders, audio) {
     "</div></div>"
   );
 }
-
-
