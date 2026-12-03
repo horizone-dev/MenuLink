@@ -98,11 +98,11 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8080";
                 : ""),
         );
         assert.equal(
-          await page.locator("#mode").count(),
-          mode === "Table 08" ? 0 : 1,
+          await page
+            .locator('[data-method="' + mode + '"]')
+            .getAttribute("aria-pressed"),
+          "true",
         );
-        if (mode === "Delivery")
-          assert.equal(await page.locator("#mode").inputValue(), "Delivery");
         await page.locator('[data-cat="Pasta"]').click();
         assert.equal(await page.locator(".dish").count(), 1);
         await page.locator('[data-cat="All"]').click();
@@ -143,6 +143,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8080";
           "Complete",
         ),
       );
+      await counter.locator('[data-view="menu"]').click();
       await counter.locator("#theme").selectOption("Terracotta");
       await page.goto(base + "/demo.html");
       assert(

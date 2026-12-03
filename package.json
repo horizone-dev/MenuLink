@@ -15,7 +15,8 @@
     "test:compatibility": "node qa/compatibility.cjs",
     "assets:photos": "node scripts/optimize-images.mjs",
     "assets:scene": "node scripts/bake-scene.mjs",
-    "test:performance": "node qa/performance.mjs"
+    "test:performance": "node qa/performance.mjs",
+    "test:refinement": "node qa/refinement.cjs"
   },
   "dependencies": {
     "three": "0.171.0"

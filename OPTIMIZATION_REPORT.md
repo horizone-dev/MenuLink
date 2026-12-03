@@ -44,3 +44,12 @@ Run npm.cmd run dev to build and serve. Use npm.cmd run build for indexable stat
 Physical mid-range Android frame pacing and thermal behavior, iPhone/Safari audio, physical QR scanning, real WhatsApp handoff, screen readers and real-user Core Web Vitals remain device checks. Emulation and lab measurements do not establish physical-device performance. Sample orders still synchronize between tabs in one browser, with operational restaurant systems isolated.
 
 The existing private staging environment is the review destination. Final production publication requires explicit approval.
+
+## Final regression outcomes
+
+Chrome, Edge, Firefox and Windows WebKit passed all five responsive widths and all three sample checkout modes. Functional, accessibility, security, GPU-loss and history-restoration checks passed. WebKit audio remains a physical Safari check because its Windows automation engine lacks the audio API. npm audit reports zero known vulnerabilities.
+
+Optimized build published successfully to the existing owner-only staging site on 3 December 2026. Commit 59fe71c3bb29b6acfac7ba40fe01a65f45a272cd. Final production approval remains pending.
+Hosted verification also passed on the optimized private deployment. All four demo routes returned 200, the generated QR decoded to the staging Table 08 URL, all three orders reached the counter, notifications and WhatsApp drafts worked, response security headers were present, and anonymous access returned 401. Hosted screenshots are screenshots/optimized-staging-desktop.png and screenshots/optimized-staging-mobile.png. Hosted evidence is .staging-artifacts/optimized-live/deployed-checks.json.
+
+A single unthrottled authenticated desktop navigation recorded 1.78s LCP and CLS 0.000171. These are separate from the identical-condition lab comparison. Page Resource Timing excludes dedicated-worker fetches, so its transferred-byte total is not used as a whole-site before/after claim.

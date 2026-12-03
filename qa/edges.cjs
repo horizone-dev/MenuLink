@@ -31,12 +31,23 @@ const { chromium } = require("playwright-core"),
     await p.locator(".scene-html > div > div").getAttribute("style"),
     before,
   );
-  if(await p.locator("canvas").getAttribute("data-backend")==="worker"){
-   const session=await b.newBrowserCDPSession();await session.send("Browser.crashGpuProcess");
-  }else{
-   await p.evaluate(()=>document.querySelector("canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
+  if ((await p.locator("canvas").getAttribute("data-backend")) === "worker") {
+    const session = await b.newBrowserCDPSession();
+    await session.send("Browser.crashGpuProcess");
+  } else {
+    await p.evaluate(() =>
+      document
+        .querySelector("canvas")
+        .getContext("webgl2")
+        .getExtension("WEBGL_lose_context")
+        .loseContext(),
+    );
   }
-  await p.waitForFunction(()=>!document.querySelector(".three-ready"),{},{timeout:10000});
+  await p.waitForFunction(
+    () => !document.querySelector(".three-ready"),
+    {},
+    { timeout: 10000 },
+  );
   assert.equal(await p.locator(".three-ready").count(), 0);
   await p.locator('button[data-step="4"]').click();
   assert((await p.locator("#inbox").innerText()).includes("76.00"));
@@ -52,7 +63,7 @@ const { chromium } = require("playwright-core"),
   await p.goto("http://127.0.0.1:8080/demo.html?counter");
   assert.equal(await p.locator("h1").innerText(), "Counter workspace");
   await p.goto("http://127.0.0.1:8080/demo.html");
-  await p.locator("#mode").selectOption("Delivery");
+  await p.locator('[data-method="Delivery"]').click();
   await p.locator('[data-add="bowl"]').click();
   await p.locator(".submit").click();
   assert.equal(await p.locator('[name="Name"]:invalid').count(), 1);

@@ -90,6 +90,17 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8080";
         }),
       );
     });
+    await page.evaluate(() => {
+      const sample = JSON.parse(
+        localStorage.getItem("menulink.sample.v1.order.deliverytest"),
+      );
+      sample.id = "badtime";
+      sample.time = 1e300;
+      localStorage.setItem(
+        "menulink.sample.v1.order.badtime",
+        JSON.stringify(sample),
+      );
+    });
     await page.reload();
     assert.equal(await page.locator(".ticket").count(), 1);
     assert.equal(await page.evaluate(() => window.xss), undefined);

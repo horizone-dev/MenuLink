@@ -24,11 +24,19 @@ const scripts = [
   "qr-code.js",
   "qr-worker.js",
   "demo.js",
+  "demo-ui.js",
+  "demo-components.js",
   "demo-store.js",
   "product.js",
   "site-config.js",
 ];
-const styles = ["styles.css", "studio.css", "brand.css", "product.css"];
+const styles = [
+  "styles.css",
+  "studio.css",
+  "brand.css",
+  "product.css",
+  "demo.css",
+];
 const files = ["index.html", "demo.html", ...styles, ...scripts];
 for (const file of scripts) execFileSync(process.execPath, ["--check", file]);
 JSON.parse(await readFile("data/features.json", "utf8"));

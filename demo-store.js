@@ -38,6 +38,7 @@ function validateOrder(value) {
     typeof value.id !== "string" ||
     !/^[a-z0-9]+$/.test(value.id) ||
     !Number.isFinite(value.time) ||
+    Math.abs(value.time) > 8640000000000000 ||
     !["Table 08", "Pickup", "Delivery"].includes(value.mode) ||
     !["New", "Preparing", "Complete"].includes(value.status) ||
     !Array.isArray(value.items) ||
@@ -50,7 +51,8 @@ function validateOrder(value) {
         /^[a-zA-Z ]+$/.test(d.name) &&
         Number.isFinite(d.price) &&
         d.price >= 0 &&
-        Number.isInteger(d.qty) &&
+        Number.isSafeInteger(d.qty) &&
+        Number.isFinite(d.price * d.qty) &&
         d.qty > 0,
     )
   )

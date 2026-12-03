@@ -1,0 +1,72 @@
+﻿MENULINK UI/UX REFINEMENT VERIFICATION
+3 December 2026
+
+Implemented directly in the existing plain HTML/CSS/ES module project using npm.
+
+SCOPE
+Premium internal navigation, all three guest menu entry routes, category browsing, ingredient search, dish cards, quantity controls, cart, checkout validation, confirmation and live progress, counter orders and filters, and menu/branding settings. The homepage, photography assets, sample prices and full Three.js implementation remain intact.
+
+The new demo stylesheet has scoped design tokens and loads independently of homepage CSS. Shared icons, segmented controls and empty states live in demo-components.js. demo-ui.js owns view rendering. demo.js owns interactions and browser-local state. README.md documents the module boundaries and Windows commands.
+
+FUNCTIONAL AND RESPONSIVE CHECKS
+All three sample methods completed with matching item quantities and totals in the counter. Dine-in retains Table 08. Pickup and delivery URLs omit the table query. Delivery collects sample name, phone and address, with inline validation and focus on the first invalid field. Duplicate submissions are guarded. Counter actions guard stale statuses.
+
+Search, categories, add/remove controls, mobile cart navigation, order status filters, live confirmation progress, availability, visible branding changes, empty states, storage clearing and reduced motion passed. Thirty guest/confirmation/counter/settings view checks passed at 360, 390, 768, 1024 and 1440 pixels with no horizontal overflow or automated WCAG A/AA findings. All four branding themes also passed the full axe rule set on the guest page.
+
+Chrome 158, Edge 158, Firefox 142.0.1 and Windows WebKit 26 passed dine-in, pickup and delivery flows, counter transitions, settings and WhatsApp drafts. The homepage passed all five viewport widths in all four engines. Audio oscillators ran after explicit enablement in Chrome, Edge and Firefox. Windows WebKit lacks AudioContext and correctly shows the sound-permission fallback.
+
+Homepage tour controls, actual WebGL/CSS3D initialization, reduced motion, unavailable WebGL fallback, GPU context loss and history restoration passed. Booking, quotation and contact prepare WhatsApp drafts for +971588851680. Visitors review and send messages themselves.
+
+SECURITY AND ISOLATION
+CSP blocks inline scripts and external connections. Stored delivery HTML renders as text. Malformed saved records, invalid timestamps and invalid item values are rejected. Blocked storage retains checkout in page memory. Private files and path traversal are denied. Unsupported POST requests are rejected. JavaScript MIME and response security headers passed. npm audit reports zero known vulnerabilities.
+
+Orders remain isolated in the menulink.sample.v1 browser namespace. There is no operational authentication, restaurant API, database, payment processing or cross-device synchronization. Sample labels and same-browser scope remain visible. Marketing catalog descriptions refer to demonstrations and ask visitors to confirm actual product availability. No prices, testimonials or release claims were invented.
+
+PERFORMANCE
+Fresh Chrome profiles, Lighthouse 13.6, default mobile/desktop presets, local gzip server. Homepage measurement retains the established six-second observation and requires the complete Three.js scene to render.
+Homepage mobile 99 Performance / 100 Accessibility / 100 Best Practices / 100 SEO.
+LCP 1.677 seconds, TBT 43.45 ms, CLS 0.
+Homepage desktop 100 / 100 / 100 / 100.
+LCP 0.438 seconds, TBT 0 ms, CLS 0.000066.
+
+Redesigned demo mobile runs score 99-100 Performance, 100 Accessibility and 100 Best Practices. LCP approximately 1.81-1.88 seconds, TBT 0-106 ms, CLS approximately 0.012-0.014. Desktop demo runs score 100 Performance with TBT 0 ms. Demo pages deliberately retain noindex, so their SEO scores are not 100. Private staging is also deliberately noindex. These are lab measurements, not real-device or field Core Web Vitals guarantees.
+
+Evidence
+qa/refinement-results.json
+qa/refinement-extra-results.json
+qa/compatibility-results.json
+qa/results.json
+qa/security-results.json
+qa/demo-lighthouse-results.json
+.staging-artifacts/performance/refined/mobile-ui-1.summary.json
+.staging-artifacts/performance/refined/desktop-ui-1.summary.json
+
+STAGING REVIEW DESTINATION
+https://menulink-staging-review.zoyraapp.chatgpt.site
+Owner-only access is preserved. No final production domain deployment is authorized.
+Hosted verification evidence and screenshots are recorded separately after publication in .staging-artifacts/refined-live and screenshots/refined-staging-*.png.
+
+MANUAL TESTS STILL REQUIRED
+Physical iPhone/Safari audio and viewport behavior, Android frame pacing and thermal behavior, real camera QR scanning, actual WhatsApp app handoff, VoiceOver/TalkBack and other screen readers, and human visual/usability approval. A QR scanned on private staging requires the permitted owner to sign in. A phone order will not synchronize to a different device's counter because sample storage is browser-local.
+
+READINESS
+Automated local verification supports private staging review. Final production approval remains pending real-device checks and owner review. Staging publication and hosted results must be confirmed separately by the deployment response and hosted report.
+
+WINDOWS COMMANDS
+Set-Location 'C:\Users\EXPERT\Downloads\menulink-marketing-website (1)\menulink-marketing-site'
+npm.cmd ci
+npm.cmd run dev
+
+For production-build preview, stop dev with Ctrl+C, then run
+npm.cmd run build
+npm.cmd run preview
+
+For regression checks with preview running in another terminal
+npm.cmd run test:functional
+npm.cmd run test:experience
+npm.cmd run test:edges
+npm.cmd run test:security
+npm.cmd run test:compatibility
+npm.cmd run test:refinement
+node qa/refinement-extra.cjs
+node qa/demo-performance.mjs

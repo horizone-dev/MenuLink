@@ -33,7 +33,8 @@ const assert = require("assert");
       "http://127.0.0.1:8080/demo.html" +
         (mode === "Table 08" ? "?table=08" : ""),
     );
-    if (mode === "Delivery") await p.locator("#mode").selectOption(mode);
+    if (mode === "Delivery")
+      await p.locator('[data-method="Delivery"]').click();
     await p.locator('[data-cat="Pasta"]').click();
     assert.equal(await p.locator(".dish").count(), 1);
     await p.locator('[data-cat="All"]').click();
@@ -61,7 +62,10 @@ const assert = require("assert");
     ),
   );
   await counter.locator("[data-next]").first().click();
-  assert((await counter.locator(".ticket").first().innerText()).includes("Complete"));
+  assert(
+    (await counter.locator(".ticket").first().innerText()).includes("Complete"),
+  );
+  await counter.locator('[data-view="menu"]').click();
   await counter.locator("#theme").selectOption("Terracotta");
   await p.goto("http://127.0.0.1:8080/demo.html");
   assert(

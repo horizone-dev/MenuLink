@@ -15,21 +15,21 @@ Open http://127.0.0.1:8080. Stop the server with Ctrl+C before switching modes.
     npm.cmd run build
     npm.cmd run preview
 
-The build checks JavaScript and catalog JSON, then copies public files into dist. Deployment requires owner approval.
+The build validates JavaScript and catalog JSON, bundles ES modules with shared chunks, minifies CSS and copies public assets into dist. Final production deployment requires owner approval.
 
 ## Modules
 
 - index.html, styles.css and studio.css define the marketing page and responsive layouts.
-- brand.css owns the warm orange identity, local DM Sans typography, restaurant photo cards and premium demo styling.
+- brand.css owns the marketing identity, local DM Sans typography and restaurant photo cards. Demo-only tokens and layouts live in demo.css.
 - three-scene.js coordinates scroll, pause, replay and step controls.
-- scene-renderer.js owns the perspective camera, WebGL device geometry, materials, lighting and CSS3D surfaces. Both renderers share one camera. Product screens remain real HTML.
+- scene-renderer.js owns the CSS3D camera and product surfaces. scene-layout.js shares poses with the WebGL backend. scene-backend.js selects the worker or main-thread fallback. scene-graphics.js owns geometry, materials and lighting. Product screens remain real HTML.
 - product.js and product.css supply the shared sample menu and order tickets.
 - demo.js supplies guest checkout, counter transitions, menu availability and branding.
 - demo-store.js owns the browser-local storage namespace and malformed-data handling.
 - site-config.js contains the WhatsApp enquiry number and feature catalog location.
 - build.js creates the static production directory. server.js supports local development and production preview.
 
-Three.js 0.171.0 is pinned in package-lock.json. Its minified runtime and CSS3DRenderer are vendored under assets for deployment without runtime CDN access. When upgrading, update the package and both vendored runtime modules together, retaining the Three.js license. CSS3DRenderer imports ./three.module.js.
+Three.js 0.171.0 is pinned in package-lock.json. The build bundles its local imports and vendor/CSS3DRenderer.js without runtime CDN access. Preserve the matching direct imports when upgrading. Licenses remain under assets.
 
 ## Demonstrations
 
@@ -45,7 +45,7 @@ Enquiries prepare a WhatsApp message for +971588851680. Visitors review and send
 
 ## Motion and performance
 
-The scene loads after the useful initial page. Pixel density is capped at 1.5. Geometry and wood grain are generated locally. Soft contact shadows avoid an additional GPU shadow pass. Camera rendering stops when transitions settle and while the browser tab is hidden. Reduced-motion mode starts paused and camera changes happen immediately. Save-Data and low-memory devices retain the lightweight DOM tour. WebGL failure and context loss preserve the tour controls and guest-demo links.
+The scene loads after the useful initial page. Pixel density is capped at 1.5. Geometry, wood grain and contact shadows are baked into committed assets by scripts/bake-scene.mjs. GPU startup runs in an OffscreenCanvas worker when available. Soft contact shadows avoid an additional GPU shadow pass. Camera rendering stops when transitions settle and while the browser tab is hidden. Reduced-motion mode starts paused and camera changes happen immediately. Save-Data and low-memory devices retain the lightweight DOM tour. WebGL failure and context loss preserve the tour controls and guest-demo links.
 
 ## Verification
 
@@ -86,3 +86,16 @@ The runtime now uses bundled, tree-shaken modules from the pinned npm Three.js v
 The committed assets/generated resources preserve the original geometry and texture pixels. Regenerate them with npm.cmd run assets:scene after editing scene-layout.js. Photo variants are regenerated with npm.cmd run assets:photos. The regular npm.cmd run dev entry point builds and serves dist; restart it after source edits.
 
 OPTIMIZATION_REPORT.md records the performance protocol and remaining physical-device checks. Raw comparison runs and traces remain in .staging-artifacts/performance. qa/performance.mjs verifies that the full scene rendered before accepting an audit. Its six-second observation window and readiness observer are identical for both snapshots. SEO is audited on the indexable production build, while private staging retains noindex.
+
+## Refined restaurant demos
+
+The demo loads only demo.css and its ES module graph. Its design tokens are scoped to .demo-page and never override the homepage or device screens. demo-components.js owns safe text escaping, icons, segmented controls and empty states. demo-ui.js renders the guest menu, cart, confirmation and counter views. demo.js handles state, focus restoration, validation, URL changes, storage events and user-enabled audio. Restaurant branding is scoped to the guest surface through --brand.
+
+The menu and cart share product.js prices and item definitions. All order methods retain the existing storage schema. Remote URLs omit the table query. The explicit Dine-in control selects Table 08. Counter status actions carry the rendered status and ignore stale actions after another tab advances an order.
+
+Additional verification commands
+
+    npm.cmd run test:refinement
+    node qa/demo-performance.mjs
+
+The refinement suite covers all six views at 360, 390, 768, 1024 and 1440 pixels. Lighthouse demo SEO scores deliberately reflect noindex. Private staging also remains noindex. Use the homepage production build for indexable SEO checks. Physical-device tests remain separate from desktop browser automation.

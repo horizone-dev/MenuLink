@@ -10,7 +10,7 @@ import { securityHeaders } from "../security-headers.js";
 const [phase = "before", profile = "mobile", label = "1"] =
   process.argv.slice(2);
 if (
-  !["before", "after"].includes(phase) ||
+  !["before", "after", "refined"].includes(phase) ||
   !["mobile", "desktop"].includes(profile) ||
   !/^[-a-zA-Z0-9]+$/.test(label)
 )
