@@ -29,7 +29,7 @@ LCP 1.677 seconds, TBT 43.45 ms, CLS 0.
 Homepage desktop 100 / 100 / 100 / 100.
 LCP 0.438 seconds, TBT 0 ms, CLS 0.000066.
 
-Redesigned demo mobile runs score 99-100 Performance, 100 Accessibility and 100 Best Practices. LCP approximately 1.81-1.88 seconds, TBT 0-106 ms, CLS approximately 0.012-0.014. Desktop demo runs score 100 Performance with TBT 0 ms. Demo pages deliberately retain noindex, so their SEO scores are not 100. Private staging is also deliberately noindex. These are lab measurements, not real-device or field Core Web Vitals guarantees.
+Redesigned demo mobile runs score 99-100 Performance, 100 Accessibility and 100 Best Practices. LCP approximately 1.81-1.96 seconds, TBT 0-100 ms, CLS approximately 0.012-0.014. Desktop demo runs score 100 Performance with TBT 0 ms. Demo pages deliberately retain noindex, so their SEO scores are not 100. Private staging is also deliberately noindex. These are lab measurements, not real-device or field Core Web Vitals guarantees.
 
 Evidence
 qa/refinement-results.json
@@ -70,3 +70,4 @@ npm.cmd run test:compatibility
 npm.cmd run test:refinement
 node qa/refinement-extra.cjs
 node qa/demo-performance.mjs
+

@@ -59,6 +59,7 @@ function quantity(id, qty, cart = false) {
     "</button></div>"
   );
 }
+// Cover crops need enough pixels for the image height as well as card width.
 function foodPhoto(id) {
   return (
     '<picture><source type="image/avif" srcset="assets/photos/' +
@@ -67,13 +68,13 @@ function foodPhoto(id) {
     id +
     "-400.avif 400w, assets/photos/" +
     id +
-    '-620.avif 620w" sizes="(max-width: 600px) 112px, 420px"><source type="image/webp" srcset="assets/photos/' +
+    '-620.avif 620w" sizes="(max-width: 600px) 320px, 420px"><source type="image/webp" srcset="assets/photos/' +
     id +
     "-160.webp 160w, assets/photos/" +
     id +
     "-400.webp 400w, assets/photos/" +
     id +
-    '-620.webp 620w" sizes="(max-width: 600px) 112px, 420px"><img src="assets/' +
+    '-620.webp 620w" sizes="(max-width: 600px) 320px, 420px"><img src="assets/' +
     id +
     '.jpg" alt="" width="620" height="413" loading="lazy" decoding="async"></picture>'
   );
@@ -485,3 +486,5 @@ export function workspace(state, prefs, orders, audio) {
     "</div></div>"
   );
 }
+
+
