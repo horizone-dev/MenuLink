@@ -31,14 +31,12 @@ const { chromium } = require("playwright-core"),
     await p.locator(".scene-html > div > div").getAttribute("style"),
     before,
   );
-  await p.evaluate(() => {
-    document
-      .querySelector("canvas")
-      .getContext("webgl2")
-      .getExtension("WEBGL_lose_context")
-      .loseContext();
-  });
-  await p.waitForTimeout(400);
+  if(await p.locator("canvas").getAttribute("data-backend")==="worker"){
+   const session=await b.newBrowserCDPSession();await session.send("Browser.crashGpuProcess");
+  }else{
+   await p.evaluate(()=>document.querySelector("canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
+  }
+  await p.waitForFunction(()=>!document.querySelector(".three-ready"),{},{timeout:10000});
   assert.equal(await p.locator(".three-ready").count(), 0);
   await p.locator('button[data-step="4"]').click();
   assert((await p.locator("#inbox").innerText()).includes("76.00"));

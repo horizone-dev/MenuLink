@@ -15,6 +15,7 @@ export async function buildStagingWorker(directory, headers, publicPaths) {
     ".json": "application/json; charset=utf-8",
     ".svg": "image/svg+xml",
     ".jpg": "image/jpeg",
+ ".webp":"image/webp", ".avif":"image/avif", ".bin":"application/octet-stream", ".woff2":"font/woff2",
     ".png": "image/png",
     ".ttf": "font/ttf",
     ".txt": "text/plain; charset=utf-8",

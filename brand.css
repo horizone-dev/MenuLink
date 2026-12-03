@@ -975,3 +975,12 @@ textarea:focus-visible,
   }
 }
 .staging-label{font:11px/1.4 var(--font-body,"DM Sans",sans-serif);text-align:center;padding:7px 12px;background:#efe0ce;color:#6c3d23;border-bottom:1px solid #dfc9b0}
+/* Reserve the QR before worker completion and preserve the photograph crops. */
+.code{aspect-ratio:1;width:100%}
+.service-photo picture,.photo-art>picture,.ordering-preview>picture{display:block}
+.photo-art>picture,.photo-art>picture>img{width:100%;height:100%;object-fit:cover}
+.ordering-preview>picture{width:100%;height:190px}
+.ordering-preview>picture>img{width:100%;height:100%;object-fit:cover}
+.dish>picture{flex:none;display:block}
+@media(max-width:1000px) and (min-width:601px){.ordering-preview>picture{height:170px}}
+@media(max-width:600px){.ordering-preview>picture{height:200px}}

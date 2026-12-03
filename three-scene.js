@@ -1,5 +1,5 @@
 ﻿import { menuScreen, ticket, lines } from "./product.js";
-import qr from "./assets/qr.js";
+import { renderTableCodes } from "./qr-code.js";
 export function initTour() {
   const world = document.querySelector("#world"),
     screen = document.querySelector("#screen"),
@@ -19,16 +19,7 @@ export function initTour() {
         `<button data-step="${i}" aria-label="Step ${i + 1}: ${n}">${n}</button>`,
     )
     .join("");
-  document.querySelectorAll(".code").forEach((el) => {
-    const code = qr(0, "M");
-    code.addData(new URL("demo.html?table=08", location.href).href);
-    code.make();
-    el.innerHTML = code.createSvgTag({
-      cellSize: 3,
-      margin: 12,
-      scalable: true,
-    });
-  });
+  renderTableCodes().catch(() => {});
   let timer = null;
   let step = -1,
     paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,7 +36,7 @@ export function initTour() {
       "The counter receives Table 08 / 2 Garden Bowls / AED 76.00.",
     ][n];
     const cart = n >= 2 ? { bowl: 2 } : {};
-    screen.innerHTML = menuScreen({ cart });
+    screen.innerHTML = menuScreen({ cart, tour: true });
     if (n >= 3)
       screen.innerHTML = ticket({
         mode: "Table 08",
@@ -121,14 +112,18 @@ export function initTour() {
   if (!navigator.connection?.saveData && (navigator.deviceMemory || 8) >= 4) {
     const load = () =>
       import("./scene-renderer.js")
-        .then(({ createRestaurantScene }) => {
+        .then(async ({ createRestaurantScene }) => {
           try {
-            renderStep = createRestaurantScene(world, (n) => {
-              paused = true;
-              clearInterval(timer);
-              label();
-              show(n);
-            });
+            renderStep = await createRestaurantScene(
+              world,
+              (n) => {
+                paused = true;
+                clearInterval(timer);
+                label();
+                show(n);
+              },
+              step,
+            );
             renderStep(step);
           } catch {
             world.classList.remove("three-ready");

@@ -52,6 +52,7 @@ http
           ".json": "application/json",
           ".svg": "image/svg+xml",
           ".jpg": "image/jpeg",
+ ".webp":"image/webp", ".avif":"image/avif", ".bin":"application/octet-stream", ".woff2":"font/woff2",
           ".ttf": "font/ttf",
           ".txt": "text/plain",
         }[path.extname(file)] || "application/octet-stream",

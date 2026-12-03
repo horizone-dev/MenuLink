@@ -1,3 +1,7 @@
+export function dishPicture(id, tour = false) {
+  const sizes = tour ? "54px" : "(max-width: 600px) 72px, 90px";
+  return `<picture><source type="image/avif" srcset="assets/photos/${id}-160.avif 160w, assets/photos/${id}-400.avif 400w, assets/photos/${id}-620.avif 620w" sizes="${sizes}"><source type="image/webp" srcset="assets/photos/${id}-160.webp 160w, assets/photos/${id}-400.webp 400w, assets/photos/${id}-620.webp 620w" sizes="${sizes}"><img src="assets/${id}.jpg" alt="" width="620" height="413" loading="lazy" decoding="async"></picture>`;
+}
 export const dishes = [
   {
     id: "bowl",
@@ -49,7 +53,7 @@ export function menuScreen({
       )
       .map(
         (d) =>
-          `<article class="dish"><img src="assets/${d.id}.jpg" alt=""><div><strong>${d.name}</strong><p class="dish-description">${d.description}</p><small>${money(d.price)}</small></div><button aria-label="Add ${d.name}" data-add="${d.id}">+</button></article>`,
+          `<article class="dish">${dishPicture(d.id, tour)}<div><strong>${d.name}</strong><p class="dish-description">${d.description}</p><small>${money(d.price)}</small></div><button aria-label="Add ${d.name}" data-add="${d.id}">+</button></article>`,
       )
       .join("") || "<p>No dishes available in this category.</p>"
   }

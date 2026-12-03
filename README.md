@@ -79,3 +79,10 @@ Browser compatibility tests use Playwright Chrome, Edge, Firefox and WebKit. Ins
 
 PREPRODUCTION_REPORT.md is a generated verification artifact retained locally and excluded from the staging source snapshot. It records staging access, deployed checks and the manual-device checklist.
 The staging Site uses the generated dist/server/index.js Worker to serve the explicit public asset allowlist and enforce response headers. This wrapper contains static files and HTTP response handling only. All restaurant sample orders still remain in browser storage. It provides no order API or operational restaurant integration. The normal npm run build command continues to emit the standalone static site. Always use npm run build:staging when saving a version of the staging Site.
+## Optimized production build
+
+The runtime now uses bundled, tree-shaken modules from the pinned npm Three.js version. Camera math stays on the UI thread, with the shared WebGL implementation in scene-graphics.js running in scene-worker.js through OffscreenCanvas where supported. The equivalent main-thread backend remains available. qr-worker.js computes one reusable table code. Rendering uses acknowledged frames, elapsed-time damping and offscreen/visibility suspension.
+
+The committed assets/generated resources preserve the original geometry and texture pixels. Regenerate them with npm.cmd run assets:scene after editing scene-layout.js. Photo variants are regenerated with npm.cmd run assets:photos. The regular npm.cmd run dev entry point builds and serves dist; restart it after source edits.
+
+OPTIMIZATION_REPORT.md records the performance protocol and remaining physical-device checks. Raw comparison runs and traces remain in .staging-artifacts/performance. qa/performance.mjs verifies that the full scene rendered before accepting an audit. Its six-second observation window and readiness observer are identical for both snapshots. SEO is audited on the indexable production build, while private staging retains noindex.

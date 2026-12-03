@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
+    "dev": "node dev-server.js",
     "build": "node build.js",
     "preview": "node server.js dist",
     "test:functional": "node qa/functional.cjs",
@@ -12,14 +12,21 @@
     "build:staging": "node build.js --staging",
     "test:edges": "node qa/edges.cjs",
     "test:security": "node qa/security.cjs",
-    "test:compatibility": "node qa/compatibility.cjs"
+    "test:compatibility": "node qa/compatibility.cjs",
+    "assets:photos": "node scripts/optimize-images.mjs",
+    "assets:scene": "node scripts/bake-scene.mjs",
+    "test:performance": "node qa/performance.mjs"
   },
   "dependencies": {
     "three": "0.171.0"
   },
   "devDependencies": {
     "axe-core": "4.11.1",
+    "chrome-launcher": "1.2.1",
+    "esbuild": "0.25.12",
+    "lighthouse": "13.6.0",
     "playwright": "1.56.1",
-    "playwright-core": "1.56.1"
+    "playwright-core": "1.56.1",
+    "sharp": "0.35.6"
   }
 }
