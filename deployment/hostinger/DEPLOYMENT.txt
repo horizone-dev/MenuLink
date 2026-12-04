@@ -1,0 +1,74 @@
+﻿MENULINK HOSTINGER DEPLOYMENT RUNBOOK
+Frozen approved source commit 998202b5f36a47083c55741fb859dc3446527ae7
+Prepared for https://menulink.upgrowlaundry.com
+
+SCOPE AND OWNERSHIP
+This is a static HTML/CSS/ES module website for a Hostinger Web/Cloud plan with File Manager and Apache-compatible LiteSpeed .htaccess. No Node.js server, WordPress installation, database, API keys or operational restaurant integration is required on Hostinger. Node/npm are needed only to prepare the package locally. Hostinger Website Builder is a different product and is not the deployment target. A VPS/Nginx-only server would need an equivalent server configuration instead of this .htaccess.
+
+Do not modify menu.upgrowlaundry.com. Do not use its document root, files, database, authentication, DNS record, certificate settings or hosting configuration. Do not replace a parent-domain website or an existing app. The new marketing site must have its own website/subdomain entry and isolated document root. Confirm the exact root in hPanel; paths differ between hosting accounts. If hPanel maps it inside another app's existing document root or cannot create an isolated entry, resolve that mapping before upload. Do not guess a filesystem location.
+
+PACKAGE CONTENTS
+UPLOAD-CONTENTS-TO-PUBLIC_HTML.zip contains only website files. Extract its contents directly into the NEW site's document root, so index.html, demo.html, .htaccess, assets/, chunks/ and data/ are at that root. Do not upload the outer release directory, frozen-source ZIP, documentation, manifests, source repository, node_modules, .openai, screenshots or server files. The new .htaccess is included inside the ZIP and must remain present; enable display of hidden files in File Manager.
+
+RELEASE IDENTITY
+Check RELEASE-MANIFEST.json for approvedCommit, canonicalOrigin and per-file SHA-256 values. Check SHA256SUMS.txt before upload with Get-FileHash -Algorithm SHA256. Archive verification is supplied in documentation/verify-upload.ps1. Keep the original release ZIP, manifest and source ZIP immutable and outside the public document root.
+
+HOSTING AND DOMAIN SETUP
+1. In hPanel, select the intended Web/Cloud plan and add a new Custom PHP/HTML website (or an isolated subdomain website supported by that plan) for menulink.upgrowlaundry.com. Verify it is distinct from menu.upgrowlaundry.com before editing any files.
+2. Record the new site's document root, hosting IPv4, optional supported IPv6, access method and existing DNS TTL in a private operations record. Use the values displayed for this hosting plan. No account-specific IP or nameserver value is supplied in this package.
+3. At the authoritative DNS provider for upgrowlaundry.com, add or update ONLY the menulink A record to the new site's Hostinger IPv4. If the DNS editor is scoped to upgrowlaundry.com, the record name is normally menulink, not the entire hostname. Confirm the editor's naming convention. Do not use an unconfirmed AAAA record; correct conflicting records only for this new hostname. Preserve the menu record, apex/www records, MX, SPF, DKIM, DMARC, NS and other apps' records. Do not change nameservers for this subdomain deployment. Do not add www.menulink unless separately required and covered by a certificate.
+4. Save a copy of the affected DNS record's previous value and TTL before changing it. Verify DNS on another network after propagation. Hostinger documents propagation can take up to 24 hours; do not repeatedly change records while waiting.
+5. In the NEW website's Security/SSL area, install/activate SSL for menulink.upgrowlaundry.com. Verify the certificate's hostname, chain and validity. If existing CAA policy blocks issuance, coordinate with the domain owner; do not alter shared parent CAA policy blindly. Never bypass certificate warnings.
+6. The included .htaccess enforces HTTPS and the exact canonical hostname, excluding the ACME challenge path. Activate the public release only once the certificate is valid. Use hPanel Force HTTPS if needed for the account; avoid adding a second redirect to a different host. Hostinger proxy/CDN redirects must be checked for loops on the actual account.
+
+UPLOAD AND ACTIVATION
+1. Back up the NEW site's current files, including hidden .htaccess and any default page, outside the public root. For a first install, record that there is no previous MenuLink release. Do not back up or modify the operational app as part of this deployment.
+2. Upload the upload ZIP to the new website's File Manager. For a first install with no previous live site, extract directly into the new site's confirmed root. For a replacement release, upload/extract into a sibling candidate folder and verify it first. Use an account-supported document-root switch or carefully managed directory rename during an agreed brief change window. Shared-hosting folder swaps are not automatically atomic and can briefly return 404s.
+3. A browser session may still request old hashed chunks during a rollout. Retain prior chunks long enough for existing sessions when replacing a release, or perform a controlled maintenance-window swap. Never merge unrelated applications into this folder.
+4. Confirm .htaccess is present and index.html is directly in the root. Remove only the NEW site's conflicting default index.php or default page after saving it in the backup. This package denies PHP execution requests because the marketing site does not need PHP. File permissions should normally be folders 755 and files 644; do not use 777.
+5. Remove the uploaded ZIP from the public root after successful extraction. Keep local immutable copies and backups outside the web root. Do not leave ZIP archives or source backups publicly accessible.
+6. Purge the NEW site's Cache Manager and, if enabled, its separate Hostinger CDN cache. Do not enable JS delay, script combination, minification, image substitutions or HTML rewriting at the host/CDN; the frozen release already owns these optimizations. Avoid caching HTML without revalidation. Confirm correct MIME for module scripts, worker scripts, AVIF/WebP, fonts and geometry .bin.
+7. Complete only the deployment acceptance checks in RELEASE_CHECKS.txt. Do not repeat completed lab benchmark, redesign or full regression suites unless a deployment-specific failure or source change warrants it.
+
+SECURITY CONFIGURATION
+The adapter carries the approved CSP, nosniff, referrer, permissions and HSTS policies as response headers. style-src unsafe-inline remains necessary for the existing dynamic device/branding styles. Do not add cross-origin isolation headers or tighten worker rules without testing the full Three.js path. HSTS max-age is one year, without includeSubDomains or preload, so it does not impose HSTS on sibling applications. A server configured for production must keep this hostname's TLS valid after activation.
+
+Directory listings and private/config paths are denied. The site accepts GET/HEAD only. Demo responses have X-Robots-Tag noindex, follow in addition to their existing noindex meta tag. Mutable HTML/JS/CSS revalidate; hashed chunks cache immutably; non-hashed photos/fonts/geometry cache for one hour. The _headers file used by other platforms is intentionally excluded because Hostinger uses .htaccess here. Response-header behavior must be confirmed on the actual Hostinger server; local Node preview cannot validate LiteSpeed directives.
+
+SEO AND SOCIAL PREVIEWS
+The homepage is indexable, has a canonical URL and og:url for https://menulink.upgrowlaundry.com/, and uses an absolute PNG social image URL. The PNG is a raster derivative of the existing frozen SVG artwork, not a redesign. The sitemap contains only the homepage. Demo pages remain noindex. robots.txt allows crawlers to reach the demo's noindex directives; blocking those URLs in robots.txt could prevent search engines from seeing noindex. No fabricated reviews, pricing schema or product-release claims were added.
+
+The temporary host is prepared as an indexable public production marketing host. If the owner prefers not to index this temporary domain, make that explicit before activation and use a separate temporary-host noindex policy. Do not carry staging-wide noindex accidentally to an official production domain. Search Console verification and sitemap submission require the domain owner's account. They have not been performed.
+
+FUTURE OFFICIAL DOMAIN MIGRATION
+Rebuild from the same frozen commit using --origin with the official HTTPS origin and a new output folder. This changes only hosting/SEO metadata and the host redirect, not the approved visual design or application. Provision the new hostname and SSL first. Retain this temporary hostname and its certificate as a 301 redirect to the new domain, preserving paths and query strings, especially /demo.html?table=08. Keep a rollback configuration for both hosts. Update Search Console/sitemaps and external links after validation. Never reuse menu.upgrowlaundry.com for this migration without a separate instruction.
+
+QR codes are generated from the page origin and automatically point at the marketing host's demo.html?table=08. A future hostname change does not require editing the application. Printed QR codes retain their old URLs, so keep redirects alive. Browser-local sample orders/settings do not migrate between origins and do not synchronize across devices. This does not affect any operational restaurant data.
+
+REPRODUCIBLE WINDOWS PREPARATION
+Run from PowerShell in the source checkout, on Node 24 and the existing locked npm dependencies.
+
+Set-Location 'C:\Users\EXPERT\Downloads\menulink-marketing-website (1)\menulink-marketing-site'
+npm.cmd ci
+node deployment/hostinger/prepare.mjs --origin https://menulink.upgrowlaundry.com
+
+If a release output already exists, keep it immutable and pass --out with a new absolute folder outside the source checkout. The preparer refuses an altered approved source tree, another HEAD commit, an existing output folder or a path inside the source checkout. It creates the production build and checks the upload artifact only. It does not run completed browser suites, publish to Hostinger, change DNS or alter staging.
+
+REFERENCES (official documentation checked 3 December 2026)
+Hostinger custom website setup
+https://www.hostinger.com/support/1583214-how-to-add-a-website-in-hostinger/
+Hostinger .htaccess and File Manager
+https://www.hostinger.com/support/1583307-how-to-create-an-htaccess-file-at-hostinger/
+Hostinger hosting IP
+https://www.hostinger.com/support/4407303-where-to-find-the-a-record-of-your-hosting-plan-at-hostinger/
+Hostinger A records
+https://www.hostinger.com/support/4468886-how-to-manage-a-records-at-hostinger/
+Hostinger HTTPS
+https://www.hostinger.com/support/1583201-how-to-enable-or-disable-https-for-your-website-at-hostinger/
+Hostinger Cache Manager
+https://www.hostinger.com/support/6215624-how-to-use-cache-manager-at-hostinger/
+Google noindex guidance
+https://developers.google.com/search/docs/crawling-indexing/block-indexing
+
+RELEASE TOOLS AND FROZEN SOURCE
+The outer package includes release-tools/hostinger with TARGET.json, the packager and verification helpers. Keep those outside the public root. In the retained Git checkout, place them at deployment/hostinger. TARGET.json sets the default canonical origin and protects menu.upgrowlaundry.com from being used as the packaging target. An explicit --origin can configure a future official domain. The frozen-source ZIP is an exact readable archive of the approved commit; it is not a Git clone. Reproducible packaging uses the retained Git repository at the approved SHA, as the freeze guard requires Git history.

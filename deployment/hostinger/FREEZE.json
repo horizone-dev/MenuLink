@@ -1,0 +1,9 @@
+{
+  "approved_commit": "998202b5f36a47083c55741fb859dc3446527ae7",
+  "approved_on": "2026-12-03",
+  "status": "frozen",
+  "scope": "Approved MenuLink design, content, features, logo and performance implementation",
+  "policy": "Do not modify application files. Hosting adapters and domain-only metadata are generated separately. No deployment or DNS changes are performed by the packaging tool.",
+  "baseline_approved_commit": "029cf1b1267dce1840b63f8ba839c2e0744ab1bd",
+  "authorized_amendment": "User-requested footer tagline removal and repair of the native back-to-top target. All other application files unchanged."
+}

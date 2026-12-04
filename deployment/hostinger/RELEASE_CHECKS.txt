@@ -1,0 +1,42 @@
+﻿MENULINK RELEASE ACCEPTANCE AND HANDOFF
+Frozen source 998202b5f36a47083c55741fb859dc3446527ae7
+Target https://menulink.upgrowlaundry.com
+
+COMPLETED VERIFICATION IS RETAINED
+The approved staging version already passed responsive, order flow, accessibility, security and browser tests. Controlled Lighthouse results recorded homepage mobile 99 / desktop 100, Accessibility 100, Best Practices 100, SEO 100. Demo performance recorded mobile 99-100 / desktop 100 with intentional noindex. These are prior lab results, not measured Hostinger results. The final branding-only change matched the homepage's exact SVG and typography on all five demo routes at 360, 390, 768 and 1440 pixels, with no overflow or axe findings. Production packaging does not repeat these suites.
+
+PACKAGE-ONLY CHECKS
+The preparer builds the approved production source, rejects staging homepage markup, verifies application payload hashes against the unmodified production build (apart from declared metadata), includes all Three.js/worker/image assets, excludes platform server wrappers and private source folders, inventories SHA-256 hashes, and reads the actual upload ZIP to verify every entry including hidden .htaccess. These are new artifact checks, not repeated UI tests. Apache/LiteSpeed configuration must be checked on the actual Hostinger server.
+
+HOSTINGER ACTIVATION CHECKS (new environment only)
+Use the intended public hostname, not an operational app. Verify:
+- DNS resolves ONLY the new hostname to the intended server. menu.upgrowlaundry.com remains unchanged.
+- A valid SSL certificate covers menulink.upgrowlaundry.com. HTTP redirects once to the HTTPS canonical host. /index.html redirects to /. No loops. Certificate challenges remain reachable when needed.
+- Homepage returns 200, has no staging banner/noindex, and canonical/og:url/sitemap use the configured HTTPS origin.
+- /demo.html?table=08 recognizes Table 08. The remote menu opens pickup/delivery without an assigned table. /demo and .html routes preserve query strings. Demo responses remain noindex while crawlers can read that directive.
+- Open the initial scene once. Worker JS is JavaScript MIME, binary geometry is application/octet-stream, AVIF/WebP and fonts have correct types, and the CSP allows the existing worker/CSS3D experience. No unexpected CSP or console errors.
+- Inspect response CSP, nosniff, referrer, permissions and HSTS. Confirm private files/directories and POST requests are denied, missing pages return a real 404, and compression/caching follow the release configuration. Do not enable directory listing, wildcard app routing or Node startup scripts.
+- Decode/scan the real QR on this origin. It must lead to https://menulink.upgrowlaundry.com/demo.html?table=08. A single deployment-specific sample order in a same-browser counter and one WhatsApp draft handoff are sufficient smoke checks unless a failure appears. Do not send the WhatsApp message automatically.
+- Purge only this site's cache layers if stale files appear. Confirm a fresh private browser session sees the released logo and design.
+
+Useful PowerShell commands after deployment (not executed during preparation)
+Resolve-DnsName menulink.upgrowlaundry.com
+curl.exe -I http://menulink.upgrowlaundry.com/
+curl.exe -I https://menulink.upgrowlaundry.com/
+curl.exe -I 'https://menulink.upgrowlaundry.com/demo.html?table=08'
+curl.exe -I https://menulink.upgrowlaundry.com/scene-worker.js
+curl.exe -I https://menulink.upgrowlaundry.com/assets/generated/scene-geometry.bin
+curl.exe -I -H 'Accept-Encoding: gzip, br' https://menulink.upgrowlaundry.com/script.js
+curl.exe -I https://menulink.upgrowlaundry.com/sitemap.xml
+
+MANUAL / ACCOUNT-SPECIFIC ITEMS STILL OPEN
+Hostinger plan/IP and actual document root, DNS authority and propagation, SSL installation and renewal, LiteSpeed .htaccess directive support, live response policies and CDN behavior are not verified without deployment/account access. Physical iPhone/Safari audio, Android frame pacing, actual camera scans, WhatsApp app handoff and assistive-technology review remain real-device checks. Windows WebKit automation lacks the audio API and is not a substitute for physical Safari.
+
+ISOLATION
+The marketing sample uses browser-local storage only. It has no restaurant API, authentication, payments, operational database or cross-device synchronization. New origin means an independent sample storage namespace. Keep the operational app and its subdomain completely separate.
+
+PREPARATION STATUS
+Application frozen. Static Hostinger package prepared. No Hostinger upload, DNS modification, SSL activation, production cutover, Search Console submission or operational app change was performed by the preparation tool. Activation remains an explicit separate action.
+
+FOOTER AMENDMENT
+Removed the requested footer tagline. Moved the #top target off the sticky header to a static zero-height anchor at the document start. Native navigation preserves the #top URL and works without application JavaScript. Focused browser checks confirmed page-start scrolling on desktop and mobile; completed full regression and performance suites were not repeated.

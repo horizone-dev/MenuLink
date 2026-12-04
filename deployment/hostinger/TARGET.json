@@ -1,0 +1,7 @@
+{
+  "canonicalOrigin": "https://menulink.upgrowlaundry.com",
+  "protectedOrigins": [
+    "https://menu.upgrowlaundry.com"
+  ],
+  "scope": "Marketing website only. Keep the operational app and its document root, DNS, authentication and database unchanged."
+}

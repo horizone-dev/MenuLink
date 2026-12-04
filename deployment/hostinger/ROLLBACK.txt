@@ -1,0 +1,25 @@
+﻿MENULINK ROLLBACK RUNBOOK
+Scope ONLY menulink.upgrowlaundry.com and its dedicated marketing document root.
+Never change menu.upgrowlaundry.com or another application.
+
+BEFORE ACTIVATION
+Keep a known-good copy of the NEW site's previous document root, including hidden .htaccess, default pages and all assets. Store it outside any public directory with a release ID and SHA-256 inventory. Record the current web root, A/AAAA values and TTL, SSL status, redirect rules, CDN/cache settings and previous release. Retain the approved source ZIP and upload ZIP from this package. Verify backup readability before the change window.
+
+ROLLBACK TRIGGERS
+A redirect loop, invalid certificate, repeated 5xx responses, missing assets/module MIME errors, unavailable guest menu/counter/WhatsApp drafts, or an activation issue that cannot be resolved in the agreed change window. Do not redesign or re-optimize the frozen site during incident recovery.
+
+ROLLBACK WITH A PREVIOUS MARKETING RELEASE
+1. Stop uploads to the NEW marketing root. Save failing logs and the candidate release ID privately.
+2. Restore the previous MARKETING directory/root mapping and its matching .htaccess. Restore the full release together, including its chunks, worker scripts, fonts, geometry and photos. Do not combine HTML from one release with scripts from another.
+3. Keep the new site's valid SSL certificate and HTTPS available. Do not disable security controls on unrelated apps to recover this site.
+4. Purge only the new marketing site's server/CDN caches. Confirm HTTPS, expected redirects and the recovered page/assets, then perform a single sample order smoke check if the incident involved demo functionality.
+5. If DNS was moved, restore only menulink's recorded previous A/AAAA/CNAME values as appropriate. DNS rollback is not instantaneous; both old and new destinations may receive traffic until caches expire. Keep both certificates and expected content valid during that window.
+
+FIRST DEPLOYMENT WITH NO PREVIOUS MARKETING RELEASE
+Restore the new entry's backed-up default page or disable ONLY this new website entry according to the hosting account's supported workflow. If the record was newly created, reverting that new DNS record is an owner-approved recovery action. No existing operational app is a rollback target. Keep the candidate files for diagnosis outside the public root.
+
+HTACCESS FAILURE
+If only the new .htaccess causes a 500 error, restore the backed-up .htaccess from the previous release and inspect the hosting error log for the unsupported directive. For a first install, revert to the saved default configuration on the new site. Do not leave the public website operating indefinitely without the planned security/HTTPS rules. Resolve account-specific directive support before reactivation.
+
+DOCUMENT THE RECOVERY
+Record the recovered release ID, exact root, cache purge, DNS values, timestamps and incident cause. Package any actual correction as a new release with explicit approval; retain the frozen approved application as the comparison baseline. Sample orders are stored in the visitor's browser, not a restaurant database, so there is no database migration to reverse.
